@@ -1,6 +1,14 @@
 name: Backup Git Repository
 
-on: [push]
+# Back up only the long-lived branches (master, main, develop).
+# A merged PR lands as a push to one of these, so this runs on every merge
+# (and any direct push), but not on pushes to feature branches.
+on:
+  push:
+    branches:
+      - master
+      - main
+      - develop
 
 jobs:
   backup:
